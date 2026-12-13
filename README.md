@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="banner-nexus.png" alt="GBIT NEXOS AI — Uma Ferramenta Para Criar Projetos Com ai" width="960">
+  <img src="banner-nexus.png" alt="GBIT NEXUS AI — Uma ferramenta para criar projetos com IA" width="960">
 </p>
 
 
