@@ -1,0 +1,8 @@
+GBIT NEXUS - FASE 2
+
+1) Extraia este ZIP.
+2) Copie backend/app/generator.py para backend/app/ no seu projeto atual.
+3) Siga INTEGRACAO.md para registrar a rota no main.py.
+4) Reinicie a API e teste em http://localhost:4100/docs.
+
+O dashboard existente não precisa ser substituído.

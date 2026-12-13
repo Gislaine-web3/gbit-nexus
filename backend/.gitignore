@@ -1,0 +1,46 @@
+
+# ==========================================
+# GBIT NEXUS - Git Ignore
+# ==========================================
+
+# Dependências
+node_modules/
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.venv/
+venv/
+
+# Ambientes e segredos
+.env
+.env.*
+!.env.example
+
+# Build e distribuição
+dist/
+build/
+.next/
+out/
+coverage/
+
+# Git
+.git/
+
+# IDE e editores
+.vscode/
+.idea/
+
+# Cache e arquivos temporários
+.cache/
+.tmp/
+temp/
+
+# Logs
+*.log
+
+# Sistema operacional
+.DS_Store
+Thumbs.db

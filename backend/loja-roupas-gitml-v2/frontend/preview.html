@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Crie uma loja virtual de roupas com categorias, produtos, preços demonstrativos, carrinho e contato">
+<title>Loja Roupas Gitml</title>
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#f7f7f5;color:#222;font-family:Arial,sans-serif}
+header{background:#fff;border-bottom:1px solid #eee;position:sticky;top:0;z-index:5}
+nav{max-width:1150px;margin:auto;padding:20px 24px;display:flex;justify-content:space-between;align-items:center;gap:20px}
+.brand{font-size:22px;font-weight:800}
+nav a{color:#333;text-decoration:none;margin-left:15px;font-size:14px}
+.hero{background:#182b27;color:white;padding:90px 24px;text-align:center}
+.hero small{color:#b6d8c7;letter-spacing:3px}
+.hero h1{font-size:clamp(38px,7vw,68px);margin:18px 0}
+.hero p{max-width:680px;margin:auto;color:#d4e1da;line-height:1.8}
+.container{max-width:1150px;margin:auto;padding:55px 24px}
+.section-title{font-size:30px;margin:0 0 28px}
+.categories{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:28px}
+.category{padding:13px 20px;border:1px solid #d9dfd9;border-radius:25px;background:white;cursor:pointer;color:#263a32}
+.category.active,.category:hover{background:#203b30;color:white}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:22px}
+.product{background:#fff;border:1px solid #e9e9e5;border-radius:14px;overflow:hidden}
+.product[hidden]{display:none}
+.product-image{height:175px;background:linear-gradient(135deg,#dfe8df,#f2eee4);display:grid;place-items:center;font-size:48px;color:#527261}
+.product-info{padding:22px}
+.tag{font-size:10px;letter-spacing:2px;color:#668675;font-weight:bold}
+.product h3{margin:12px 0 8px}
+.product p{color:#777;line-height:1.6;font-size:14px;min-height:42px}
+.product strong{display:block;margin:18px 0;font-size:20px}
+.buy{display:block;width:100%;background:#203b30;color:white;padding:13px;text-align:center;border:0;border-radius:8px;cursor:pointer}
+.buy:hover{background:#315744}
+.cart{background:white;border:1px solid #e9e9e5;border-radius:14px;padding:25px}
+.cart-item{display:flex;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid #eee}
+.remove{border:0;background:#f5e8e8;color:#8b2929;padding:7px 12px;border-radius:7px;cursor:pointer}
+.total{font-size:23px;font-weight:bold;text-align:right;margin-top:20px}
+.empty{color:#777}
+.about{background:#fff;border-radius:14px;padding:30px;line-height:1.8}
+.contact-form{display:grid;gap:13px;max-width:600px}
+.contact-form input,.contact-form textarea{width:100%;padding:13px;border:1px solid #ddd;border-radius:8px;font:inherit}
+.contact-form textarea{min-height:110px;resize:vertical}
+.contact-form button{background:#203b30;color:white;padding:14px;border:0;border-radius:8px;cursor:pointer}
+#contact-message{color:#315744;font-weight:bold}
+footer{background:#182b27;color:white;padding:35px 24px;text-align:center}
+@media(max-width:650px){
+nav{align-items:flex-start;flex-direction:column}
+nav a{margin:0 12px 0 0}
+.hero{padding:60px 20px}
+.container{padding:40px 18px}
+}
+</style>
+</head>
+<body>
+<header>
+<nav>
+<div class="brand">Loja Roupas Gitml</div>
+<div>
+<a href="#inicio">Início</a>
+<a href="#categorias">Categorias</a>
+<a href="#produtos">Produtos</a>
+<a href="#carrinho">Carrinho (<span id="cart-count">0</span>)</a>
+<a href="#contato">Contato</a>
+</div>
+</nav>
+</header>
+
+<section class="hero" id="inicio">
+<small>GBIT NEXUS · LOJA VIRTUAL</small>
+<h1>Loja Roupas Gitml</h1>
+<p>Crie uma loja virtual de roupas com categorias, produtos, preços demonstrativos, carrinho e contato</p>
+</section>
+
+<section class="container" id="categorias">
+<h2 class="section-title">Explore nossas categorias</h2>
+<div class="categories"><button class="category active" data-filter="all">Todas</button><button class="category" data-filter="Camisetas">Camisetas</button><button class="category" data-filter="Calças">Calças</button><button class="category" data-filter="Vestidos">Vestidos</button><button class="category" data-filter="Acessórios">Acessórios</button></div>
+</section>
+
+<section class="container" id="produtos">
+<h2 class="section-title">Produtos em destaque</h2>
+<div class="products">
+        <article class="product" data-category="Camisetas">
+          <div class="product-image">✦</div>
+          <div class="product-info">
+            <span class="tag">CAMISETAS</span>
+            <h3>Camiseta básica</h3>
+            <p>Camiseta confortável para uso diário.</p>
+            <strong>R$ 79,90</strong>
+            <button class="buy" data-add="0">Adicionar ao carrinho</button>
+          </div>
+        </article>
+        
+        <article class="product" data-category="Calças">
+          <div class="product-image">✦</div>
+          <div class="product-info">
+            <span class="tag">CALÇAS</span>
+            <h3>Calça jeans</h3>
+            <p>Calça jeans de corte moderno.</p>
+            <strong>R$ 159,90</strong>
+            <button class="buy" data-add="1">Adicionar ao carrinho</button>
+          </div>
+        </article>
+        
+        <article class="product" data-category="Acessórios">
+          <div class="product-image">✦</div>
+          <div class="product-info">
+            <span class="tag">ACESSÓRIOS</span>
+            <h3>Jaqueta casual</h3>
+            <p>Jaqueta versátil para diversas ocasiões.</p>
+            <strong>R$ 229,90</strong>
+            <button class="buy" data-add="2">Adicionar ao carrinho</button>
+          </div>
+        </article>
+        
+        <article class="product" data-category="Vestidos">
+          <div class="product-image">✦</div>
+          <div class="product-info">
+            <span class="tag">VESTIDOS</span>
+            <h3>Vestido elegante</h3>
+            <p>Vestido com acabamento especial.</p>
+            <strong>R$ 189,90</strong>
+            <button class="buy" data-add="3">Adicionar ao carrinho</button>
+          </div>
+        </article>
+        </div>
+</section>
+
+<section class="container" id="carrinho">
+<h2 class="section-title">Seu carrinho</h2>
+<div class="cart">
+<div id="cart-items"><p class="empty">Seu carrinho está vazio.</p></div>
+<div class="total">Total: <span id="cart-total">R$ 0,00</span></div>
+</div>
+</section>
+
+<section class="container">
+<div class="about">
+<h2>Sobre nossa loja</h2>
+<p>Uma experiência de compra preparada para apresentar nossos produtos e facilitar o contato com nossos clientes.</p>
+</div>
+</section>
+
+<section class="container" id="contato">
+<div class="about">
+<h2>Entre em contato</h2>
+<p>Envie uma mensagem demonstrativa para nossa loja.</p>
+<form class="contact-form" id="contact-form">
+<input name="name" placeholder="Seu nome" required>
+<input name="email" type="email" placeholder="Seu e-mail" required>
+<textarea name="message" placeholder="Escreva sua mensagem" required></textarea>
+<button type="submit">Enviar mensagem</button>
+<p id="contact-message" aria-live="polite"></p>
+</form>
+</div>
+</section>
+
+<footer>© 2026 Loja Roupas Gitml · Criado com GBIT NEXUS</footer>
+
+<script>
+const products = [{"name": "Camiseta básica", "category": "Camisetas", "description": "Camiseta confortável para uso diário.", "price_cents": 7990, "price": "R$ 79,90"}, {"name": "Calça jeans", "category": "Calças", "description": "Calça jeans de corte moderno.", "price_cents": 15990, "price": "R$ 159,90"}, {"name": "Jaqueta casual", "category": "Acessórios", "description": "Jaqueta versátil para diversas ocasiões.", "price_cents": 22990, "price": "R$ 229,90"}, {"name": "Vestido elegante", "category": "Vestidos", "description": "Vestido com acabamento especial.", "price_cents": 18990, "price": "R$ 189,90"}];
+let cart = [];
+
+const money = cents => new Intl.NumberFormat('pt-BR', {
+  style: 'currency',
+  currency: 'BRL'
+}).format(cents / 100);
+
+function renderCart() {
+  const container = document.getElementById('cart-items');
+  document.getElementById('cart-count').textContent = cart.length;
+
+  if (cart.length === 0) {
+    container.innerHTML = '<p class="empty">Seu carrinho está vazio.</p>';
+  } else {
+    container.innerHTML = cart.map((productIndex, cartIndex) => {
+      const product = products[productIndex];
+      return `
+        <div class="cart-item">
+          <span>${product.name} — ${money(product.price_cents)}</span>
+          <button class="remove" data-remove="${cartIndex}">Remover</button>
+        </div>
+      `;
+    }).join('');
+  }
+
+  const total = cart.reduce(
+    (sum, index) => sum + products[index].price_cents,
+    0
+  );
+
+  document.getElementById('cart-total').textContent = money(total);
+}
+
+document.addEventListener('click', event => {
+  const addButton = event.target.closest('[data-add]');
+  const removeButton = event.target.closest('[data-remove]');
+  const filterButton = event.target.closest('[data-filter]');
+
+  if (addButton) {
+    cart.push(Number(addButton.dataset.add));
+    renderCart();
+  }
+
+  if (removeButton) {
+    cart.splice(Number(removeButton.dataset.remove), 1);
+    renderCart();
+  }
+
+  if (filterButton) {
+    const selected = filterButton.dataset.filter;
+
+    document.querySelectorAll('.category').forEach(button => {
+      button.classList.toggle('active', button === filterButton);
+    });
+
+    document.querySelectorAll('.product').forEach(product => {
+      product.hidden = selected !== 'all' &&
+        product.dataset.category !== selected;
+    });
+  }
+});
+
+document.getElementById('contact-form').addEventListener('submit', event => {
+  event.preventDefault();
+
+  document.getElementById('contact-message').textContent =
+    'Mensagem validada! Configure uma integração para realizar o envio.';
+  event.target.reset();
+});
+
+renderCart();
+</script>
+</body>
+</html>

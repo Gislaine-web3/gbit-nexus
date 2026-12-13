@@ -1,0 +1,59 @@
+<!-- GBIT NEXUS | GITML | LOJA VIRTUAL -->
+<GBML-PAGE title="Loja Roupas Gitml" theme="light">
+
+  <nav brand="Loja Roupas Gitml">
+    <link label="Início" href="#inicio" />
+    <link label="Categorias" href="#categorias" />
+    <link label="Produtos" href="#produtos" />
+    <link label="Carrinho" href="#carrinho" />
+    <link label="Contato" href="#contato" />
+  </nav>
+
+  <hero
+    id="inicio"
+    title="Bem-vindo à Loja Roupas Gitml"
+    subtitle="Crie uma loja virtual de roupas com categorias, produtos, preços demonstrativos, carrinho e contato"
+  />
+
+  <section id="categorias" title="Explore nossas categorias">
+    <grid columns="2">
+      <card title="Camisetas" description="Explore nossa coleção de camisetas." />
+      <card title="Calças" description="Explore nossa coleção de calças." />
+      <card title="Vestidos" description="Explore nossa coleção de vestidos." />
+      <card title="Acessórios" description="Explore nossa coleção de acessórios." />
+    </grid>
+  </section>
+
+  <section id="produtos" title="Produtos em destaque">
+    <grid columns="2">
+      <card title="Camiseta básica" description="Camisetas | Camiseta confortável para uso diário. | R$ 79,90" />
+      <card title="Calça jeans" description="Calças | Calça jeans de corte moderno. | R$ 159,90" />
+      <card title="Jaqueta casual" description="Acessórios | Jaqueta versátil para diversas ocasiões. | R$ 229,90" />
+      <card title="Vestido elegante" description="Vestidos | Vestido com acabamento especial. | R$ 189,90" />
+    </grid>
+  </section>
+
+  <section id="carrinho" title="Carrinho de compras">
+    <card
+      title="Sua sacola"
+      description="Consulte os produtos selecionados e seus preços na prévia interativa HTML."
+    />
+  </section>
+
+  <section id="sobre" title="Nossa loja">
+    <card
+      title="Qualidade e experiência"
+      description="Conheça nossos produtos, confira os detalhes e entre em contato para realizar seu pedido."
+    />
+  </section>
+
+  <section id="contato" title="Fale conosco">
+    <card
+      title="Atendimento"
+      description="Utilize a prévia HTML para testar o formulário demonstrativo de contato."
+    />
+  </section>
+
+  <footer text="© 2026 Loja Roupas Gitml | Criado com GBIT NEXUS" />
+
+</GBML-PAGE>
