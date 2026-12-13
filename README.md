@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="banner-nexus.png" alt="GBIT NEXOS AI — Uma Ferramenta Para Criar Projetos ai" width="960">
+  <img src="banner-nexus.png" alt="GBIT NEXOS AI — Uma Ferramenta Para Criar Projetos Com ai" width="960">
 </p>
 
 
@@ -90,6 +90,10 @@ Todo projeto é gerado e entregue como **ZIP para download**. Para criar outro p
 - Python 3.10 ou superior (recomendado 3.11+)
 
 ### 1. Iniciar o backend (Windows — Git Bash)
+
+<p align="center">
+  <img src="banner-backend.png" alt="GBIT NEXOS AI — Uma Ferramenta Para Criar Projetos Com ai" width="960">
+</p>
 
 ```bash
 cd backend
