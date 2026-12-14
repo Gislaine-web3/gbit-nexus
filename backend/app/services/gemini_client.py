@@ -1,8 +1,14 @@
+
 import os
+import logging
+import time
 from pathlib import Path
 
 from dotenv import load_dotenv
 from google import genai
+from google.genai import types
+
+logger = logging.getLogger(__name__)
 
 BACKEND_DIR = Path(__file__).resolve().parents[2]
 load_dotenv(BACKEND_DIR / ".env")
@@ -19,15 +25,40 @@ def ask_gemini(prompt: str) -> str:
     if not prompt or not prompt.strip():
         raise ValueError("O prompt não pode estar vazio.")
 
-    model = os.getenv("AI_MODEL", "gemini-2.5-flash")
+    model = os.getenv("AI_MODEL", "gemini-3.8-flash")
     client = get_gemini_client()
 
-    response = client.models.generate_content(
-        model=model,
-        contents=prompt,
-    )
+    started_at = time.perf_counter()
 
-    if not response.text:
-        raise RuntimeError("Gemini não retornou texto.")
+    try:
+        response = client.models.generate_content(
+            model=model,
+            contents=prompt,
+            config=types.GenerateContentConfig(
+                thinking_config=types.ThinkingConfig(
+                    thinking_level="LOW"
+                )
+            ),
+        )
 
-    return response.text
+        elapsed = time.perf_counter() - started_at
+
+        logger.info(
+            "Gemini concluído | modelo=%s | tempo=%.2fs",
+            model,
+            elapsed,
+        )
+
+        if not response.text:
+            raise RuntimeError("Gemini não retornou texto.")
+
+        return response.text
+
+    except Exception:
+        elapsed = time.perf_counter() - started_at
+        logger.exception(
+            "Erro Gemini | modelo=%s | tempo=%.2fs",
+            model,
+            elapsed,
+        )
+        raise
