@@ -4,7 +4,7 @@ from pathlib import PurePath
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, Field
 
-from app.services.gemini_client import ask_gemini
+from app.services.ai_provider import ask_ai
 
 router = APIRouter(prefix="/files", tags=["AI File Tools"])
 
@@ -66,10 +66,10 @@ Regras obrigatórias:
 - Não invente dependências que não sejam necessárias.
 """
 
-        code = clean_code_response(ask_gemini(prompt))
+        code = clean_code_response(ask_ai(prompt))
 
         if not code:
-            raise RuntimeError("O Gemini retornou um arquivo vazio.")
+           raise RuntimeError("O provedor de IA retornou um arquivo vazio.")
 
         return {
             "filename": filename,
@@ -117,7 +117,7 @@ Regras obrigatórias:
 - Retorne somente o conteúdo final do arquivo.
 """
 
-        code = clean_code_response(ask_gemini(prompt))
+        code = clean_code_response(ask_ai(prompt))
 
         if not code:
             raise RuntimeError("O Gemini retornou um arquivo vazio.")

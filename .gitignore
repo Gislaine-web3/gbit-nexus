@@ -44,3 +44,7 @@ temp/
 # Sistema operacional
 .DS_Store
 Thumbs.db
+.vercel
+
+# Arquivos locais de teste
+/teste-gemini.json
