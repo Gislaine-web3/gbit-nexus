@@ -219,10 +219,46 @@ async function createPlan() {
     }
   }
 
+
+function getFileMimeType(filename: string): string {
+  const extension = filename.split('.').pop()?.toLowerCase()
+
+  const mimeTypes: Record<string, string> = {
+    py: 'text/x-python',
+    js: 'text/javascript',
+    jsx: 'text/jsx',
+    ts: 'text/typescript',
+    tsx: 'text/tsx',
+    html: 'text/html',
+    css: 'text/css',
+    json: 'application/json',
+    yaml: 'application/yaml',
+    yml: 'application/yaml',
+    xml: 'application/xml',
+    md: 'text/markdown',
+    txt: 'text/plain',
+    gitml: 'text/plain',
+    sql: 'application/sql',
+    svg: 'image/svg+xml',
+    csv: 'text/csv',
+    sh: 'text/x-shellscript',
+    php: 'text/plain',
+    java: 'text/plain',
+    c: 'text/plain',
+    cpp: 'text/plain',
+    env: 'text/plain',
+    toml: 'application/toml'
+  }
+
+  return mimeTypes[extension || ''] || 'text/plain;charset=utf-8'
+}
+
+
+
   function downloadFileResult() {
     if (!fileResult) return
 
-    const blob = new Blob([fileResult], { type: 'text/plain;charset=utf-8' })
+    const blob = new Blob([fileResult], {type: getFileMimeType(fileResultName)})
     const url = URL.createObjectURL(blob)
     const anchor = document.createElement('a')
 
